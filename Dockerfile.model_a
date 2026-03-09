@@ -1,0 +1,13 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+COPY api/app_modelA.py ./
+
+COPY models/model_a.pkl ./models/model_a.pkl
+COPY requirements.txt ./requirements.txt
+COPY logs/predictionA.log ./logs/predictionA.log
+
+RUN pip install -r requirements.txt
+
+CMD ["python","app_modelA.py"]
